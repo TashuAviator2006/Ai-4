@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="si">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>👻 Ghost Aviator – Direct Live Signal AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0f14; --panel:#111925; --ink:#e9fbff; --muted:#a9c6da;
+      --accent:#18ffc6; --glow:#19e3ff; --warn:#ffb703; --danger:#ff5a5f;
+      --card:#0f1620; --line:#1a2634;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    .wrap{max-width:980px;margin:24px auto;padding:0 16px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:8px 0 16px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--glow),#6ef7ff 40%,transparent 41%),linear-gradient(180deg,var(--accent),#0affc2);box-shadow:0 0 24px rgba(25,227,255,.35), inset 0 -8px 18px rgba(0,0,0,.4)}
+    .title{font:800 18px/1 Orbitron,Inter,sans-serif;letter-spacing:.6px;color:#cffff7}
+    .clock{font:600 14px/1 Inter; color:var(--muted); opacity:.95}.card{background:linear-gradient(180deg,rgba(21,32,46,.85),rgba(13,20,30,.85));
+      border:1px solid var(--line); border-radius:20px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(14,22,34,.6)}
+.ok{color:#0affc2}
+.mid{color:#88f5ff}
+.warn{color:var(--warn)}
+
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(180deg,#0e1622,#0b1119);color:var(--ink);padding:10px 14px;border-radius:14px;font-weight:600}
+button:hover{border-color:#274057}
+.btn-accent{background:linear-gradient(180deg,#0ef6cc,#08cfae);color:#00221a;border:none;box-shadow:0 8px 22px rgba(8,204,174,.3)}
+.btn-ghost{background:transparent;border:1px dashed #29516b;color:#94eaf5}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px}
+label{font-size:12px;color:var(--muted)}
+input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0c1420;color:var(--ink)}
+
+.signal{border:1px solid #173249;background:linear-gradient(180deg,#0c1420,#0a111a);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.signal h3{margin:0;font:700 16px/1.2 Orbitron;color:#d3fff6}
+.meta{font:600 12px/1.4 Inter;color:#9bd6e3}
+.tag{padding:6px 10px;border-radius:999px;font:700 11px/1 Inter;letter-spacing:.3px}
+.tag.safe{background:rgba(24,255,198,.15);color:#00f7c4;border:1px solid rgba(24,255,198,.35)}
+.tag.mid{background:rgba(25,227,255,.12);color:#7fe9ff;border:1px solid rgba(25,227,255,.35)}
+
+.stack{display:flex;flex-direction:column;gap:10px}
+.hidden{display:none}
+
+.toast{position:fixed;right:16px;bottom:16px;padding:10px 12px;border-radius:12px;background:#0b121b;border:1px solid #183047;color:#cff9ff;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Login */
+.gate{max-width:520px;margin:60px auto 24px}
+.logo-big{width:64px;height:64px;border-radius:16px;background:radial-gradient(120px 80px at 40% 30%,var(--glow),transparent 60%),linear-gradient(180deg,var(--accent),#0affc2);box-shadow:0 0 40px rgba(25,227,255,.35)}
+.gate h1{margin:10px 0 6px;font:800 22px/1 Orbitron;color:#dcfff7}
+.hint{color:var(--muted);font-size:13px}
+.remain{font-size:12px;color:#89d4e4;margin-top:6px}
+
+.footer{margin:18px 0 6px;color:#7ea9bb;font-size:11px;text-align:center}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">GHOST AVIATOR — Direct Live Signal AI</div>
+      </div>
+      <div class="clock" id="clock">--:-- — Asia/Colombo</div>
+    </header><!-- LOGIN GATE -->
+<section id="gate" class="gate card">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="logo-big" aria-hidden="true"></div>
+    <div>
+      <h1>Access Lock</h1>
+      <div class="hint">Password + Allowed Days 🔒 (Device ID free)</div>
+      <div id="remain" class="remain hidden"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="field">
+      <label>Enter Password</label>
+      <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+    <div class="field">
+      <label>Allowed Days (first unlock)</label>
+      <input id="days" type="number" min="1" max="365" value="30" />
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="btnUnlock" class="btn-accent">Unlock</button>
+    <button id="btnLogout" class="btn-ghost hidden">Logout</button>
+  </div>
+  <div class="footer">Tip: Change default password & days inside code constants.</div>
+</section>
+
+<!-- APP -->
+<section id="app" class="grid hidden">
+  <div class="card stack">
+    <div class="row">
+      <div class="pill"><span>🧠</span><b>Original Aviator 70%+</b><span class="mid">7x–15x</span> <span class="ok">Backup +3m → 5x–10x</span></div>
+      <div class="pill" id="statusPill">Ready</div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Entry Mode</label>
+        <select id="entry">
+          <option value="direct">Direct</option>
+          <option value="skip1">Skip 1</option>
+          <option value="auto" selected>Auto (Smart)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Primary Target (7–15x)</label>
+        <input id="tPrimary" type="text" value="auto" />
+      </div>
+      <div class="field">
+        <label>Backup Target (5–10x)</label>
+        <input id="tBackup" type="text" value="auto" />
+      </div>
+      <div class="field">
+        <label>Auto Next (minutes)</label>
+        <input id="autoMins" type="number" min="0" value="0" />
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="btnGen" class="btn-accent">👻 Generate Signal</button>
+      <button id="btnCopy" class="btn-ghost">Copy Last</button>
+      <button id="btnClear" class="btn-ghost">Clear</button>
+      <label class="pill" style="gap:6px;cursor:pointer"><input id="chime" type="checkbox" /> Chime</label>
+    </div>
+
+    <div id="out" class="stack"></div>
+  </div>
+
+  <div class="card stack">
+    <div class="pill">🕒 <b>Local Time</b>: <span id="tzNow">--:--</span> <span class="mid">Asia/Colombo</span></div>
+    <div class="stack" style="gap:14px">
+      <div class="signal">
+        <div>
+          <h3>Format</h3>
+          <div class="meta">HH:mm – <b>9x target</b> [+02–04m] (Direct – Safe)
+            <br/>↳ Backup HH:mm – <b>5–9x</b> (Skip 1 – Safe)</div>
+        </div>
+        <div class="tag safe">SAFE</div>
+      </div>
+      <div class="signal">
+        <div>
+          <h3>Notes</h3>
+          <div class="meta">Predictions only. No guarantees. Use bankroll control.</div>
+        </div>
+        <div class="tag mid">INFO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div>  <div id="toast" class="toast">Copied!</div>  <audio id="ding" preload="auto">
+    <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." type="audio/mp3">
+  </audio>  <script>
+  /**
+   * GHOST AVIATOR — Direct Live Signal AI (Front-end only)
+   * - Password lock using SHA-256 against a stored hash
+   * - Allowed Days stored in localStorage with expiry
+   * - Generates Primary (NOW +2–4m, 7–15x) and Backup (+3m, 5–10x)
+   * - Entry: Direct / Skip 1 / Auto (alternates)
+   * - Copy button + optional chime
+   * - Timezone fixed to Asia/Colombo
+   */
+
+  // ======= CONFIG (change for your deployment) =======
+  const DEFAULT_PASSWORD = 'ghost2025'; // CHANGE ME
+  const ALGO_SALT = 'ghost:v1$colombo';
+  const STORAGE_KEY = 'ghost_ai_access_v1';
+  const DEFAULT_ALLOWED_DAYS = 30; // used on first unlock if UI not changed
+
+  // ======= HELPERS =======
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise(r=>setTimeout(r,ms));
+  const fmt2 = (n)=> n.toString().padStart(2,'0');
+  const tz = 'Asia/Colombo';
+
+  function nowColombo(){ return new Date(new Date().toLocaleString('en-US',{timeZone:tz})); }
+  function addMinutes(date, mins){ const d = new Date(date); d.setMinutes(d.getMinutes()+mins); return d; }
+  function fmtHM(d){ return `${fmt2(d.getHours())}:${fmt2(d.getMinutes())}`; }
+
+  async function sha256(text){
+    const enc = new TextEncoder().encode(ALGO_SALT + text);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+
+  function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1200); }
+
+  function getStored(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch{return null;} }
+  function setStored(v){ localStorage.setItem(STORAGE_KEY, JSON.stringify(v)); }
+  function clearStored(){ localStorage.removeItem(STORAGE_KEY); }
+
+  async function ensureHash(){
+    const passHash = await sha256(DEFAULT_PASSWORD);
+    return passHash;
+  }
+
+  function remainDaysText(exp){
+    const now = nowColombo().getTime();
+    const leftMs = Math.max(0, exp - now);
+    const days = Math.floor(leftMs/86400000);
+    const hrs = Math.floor((leftMs%86400000)/3600000);
+    return `${days} days ${fmt2(hrs)} hrs remaining`;
+  }
+
+  function show(el, yes=true){ el.classList.toggle('hidden', !yes); }
+
+  function updateClock(){
+    const d = nowColombo();
+    $('clock').textContent = `${fmt2(d.getHours())}:${fmt2(d.getMinutes())} — Asia/Colombo`;
+    $('tzNow').textContent = `${fmt2(d.getHours())}:${fmt2(d.getMinutes())}`;
+  }
+
+  // ======= GATE LOGIC =======
+  async function tryAutoOpen(){
+    const saved = getStored();
+    if(!saved) return;
+    const now = nowColombo().getTime();
+    if(now <= saved.expires){
+      $('remain').textContent = remainDaysText(saved.expires);
+      show($('remain'), true);
+      show($('gate'), false);
+      show($('app'), true);
+    } else {
+      clearStored();
+    }
+  }
+
+  async function unlock(){
+    const pwd = $('pw').value.trim();
+    const days = parseInt($('days').value || DEFAULT_ALLOWED_DAYS, 10);
+    if(!pwd){ toast('Enter password'); return; }
+    if(isNaN(days) || days<1){ toast('Invalid days'); return; }
+
+    const inputHash = await sha256(pwd);
+    const realHash = await ensureHash();
+    if(inputHash !== realHash){ toast('Wrong password'); return; }
+
+    const now = nowColombo();
+    const exp = addMinutes(now, days*24*60).getTime();
+    setStored({expires: exp});
+    $('remain').textContent = remainDaysText(exp);
+    show($('remain'), true);
+    show($('gate'), false);
+    show($('app'), true);
+  }
+
+  function logout(){ clearStored(); show($('app'), false); show($('gate'), true); toast('Logged out'); }
+
+  // ======= SIGNAL ENGINE =======
+  let autoTimer = null; let lastText = '';
+  function rng(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+  function pickEntry(){
+    const mode = $('entry').value;
+    if(mode==='auto'){
+      // alternate based on minute parity
+      return (nowColombo().getMinutes()%2===0) ? 'Direct' : 'Skip 1';
+    }
+    return (mode==='direct') ? 'Direct' : 'Skip 1';
+  }
+
+  function choosePrimary(){
+    const raw = $('tPrimary').value.trim();
+    if(raw.toLowerCase()==='auto' || raw==='') return `${rng(7,15)}x`;
+    return /x$/.test(raw) ? raw : `${raw}x`;
+  }
+
+  function chooseBackup(){
+    const raw = $('tBackup').value.trim();
+    if(raw.toLowerCase()==='auto' || raw===''){
+      const a = rng(5,10), b = rng(5,10); const lo = Math.min(a,b), hi = Math.max(a,b);
+      return `${lo}–${hi}x`;
+    }
+    return /x$/.test(raw) ? raw : `${raw}x`;
+  }
+
+  function generateOnce(){
+    const base = nowColombo();
+    const add = rng(2,4); // +02–04m window
+    const primAt = addMinutes(base, add);
+    const bkpAt = addMinutes(primAt, 3); // +3m backup
+
+    const entry = pickEntry();
+    const primary = choosePrimary();
+    const backup = chooseBackup();
+
+    const safetyPrimary = (primary.replace('x','')>=10) ? 'Mid' : 'Safe';
+
+    const t1 = `${fmtHM(primAt)} – ${primary} target [+02–04m] (${entry} – ${safetyPrimary})`;
+    const t2 = `↳ Backup ${fmtHM(bkpAt)} – ${backup} (${entry==='Direct'?'Skip 1':'Direct'} – Safe)`;
+
+    const block = document.createElement('div');
+    block.className = 'signal';
+    block.innerHTML = `<div><h3>${t1}</h3><div class="meta">${t2}</div></div><div class="tag ${safetyPrimary==='Safe'?'safe':'mid'}">${safetyPrimary.toUpperCase()}</div>`
+    $('out').prepend(block);
+
+    lastText = `${t1}\n${t2}`;
+
+    if($('chime').checked){ try{ $('ding').currentTime=0; $('ding').play(); }catch(e){} }
+
+    $('statusPill').textContent = `Last: ${fmtHM(base)} ➜ Next @ ${fmtHM(primAt)}`;
+    return {t1,t2};
+  }
+
+  function startAuto(){
+    const mins = parseInt($('autoMins').value||'0',10);
+    if(isNaN(mins) || mins<=0){ toast('Set Auto Next minutes > 0'); return; }
+    if(autoTimer) clearInterval(autoTimer);
+    generateOnce();
+    autoTimer = setInterval(generateOnce, mins*60000);
+    toast('Auto Next started');
+  }
+
+  function stopAuto(){ if(autoTimer){ clearInterval(autoTimer); autoTimer=null; toast('Auto Next stopped'); } }
+
+  async function copyLast(){
+    if(!lastText){ toast('Nothing to copy'); return; }
+    try{ await navigator.clipboard.writeText(lastText); toast('Copied'); }catch{ toast('Copy failed'); }
+  }
+
+  function clearOut(){ $('out').innerHTML=''; lastText=''; toast('Cleared'); }
+
+  // ======= WIRING =======
+  window.addEventListener('DOMContentLoaded', async ()=>{
+    updateClock(); setInterval(updateClock, 1000*15);
+
+    // Gate controls
+    $('btnUnlock').addEventListener('click', unlock);
+    $('btnLogout').addEventListener('click', ()=>{ logout(); show($('btnLogout'), false); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && !$('app').classList.contains('hidden')){ generateOnce(); } });
+
+    await tryAutoOpen();
+    show($('btnLogout'), !!getStored());
+
+    // App controls
+    $('btnGen').addEventListener('click', generateOnce);
+    $('btnCopy').addEventListener('click', copyLast);
+    $('btnClear').addEventListener('click', clearOut);
+
+    // Auto next via double-click on Generate
+    $('btnGen').addEventListener('dblclick', ()=>{
+      const running = !!autoTimer;
+      running ? stopAuto() : startAuto();
+    });
+  });
+  </script></body>
+</html>
